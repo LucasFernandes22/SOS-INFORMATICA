@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Cliente - Tartari SOS Informática</title>
+  <link rel="icon" type="image/png" href="img/logo-icone.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-link" title="Tartari SOS Informática">
+      <img src="img/logo-tartari.png" alt="Tartari SOS Informática">
+    </a>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="dicas.html">Dicas & Ferramentas</a>
+      <a href="sobre-nos.html">Sobre nós</a>
+      <a href="duvidas-frequentes.html">Dúvidas</a>
+      <a href="contato.html">Contato</a>
+      <a href="login.html" class="nav-login active">Área do cliente</a>
+      <a href="orcamento.html" class="btn btn-green">Solicitar orçamento</a>
+    </nav>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-container">
+      <aside class="auth-side">
+        <div>
+          <span class="auth-badge">PORTAL DO CLIENTE</span>
+          <h2>Acompanhe seus chamados e orçamentos em um só lugar.</h2>
+          <p>Acesse sua conta Tartari SOS Informática para visualizar ordens de serviço, histórico técnico e garantias dos seus equipamentos.</p>
+          <ul class="auth-benefits">
+            <li>Status em tempo real de manutenções</li>
+            <li>Histórico de orçamentos e garantias</li>
+            <li>Abertura rápida de chamados técnicos</li>
+            <li>Acesso direto ao suporte via WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="auth-side-footer">
+          Ainda não é cliente? <a href="orcamento.html">Solicite um orçamento gratuito →</a>
+        </div>
+      </aside>
+
+      <section class="auth-form-box">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" onclick="switchTab('login')">Entrar</button>
+          <button type="button" class="auth-tab" id="tab-cadastro" onclick="switchTab('cadastro')">Criar conta</button>
+        </div>
+
+        <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+        <form id="form-login" onsubmit="handleLogin(event)">
+          <h1>Bem-vindo de volta</h1>
+          <p class="auth-desc">Informe suas credenciais para acessar o painel.</p>
+
+          <div class="form-group">
+            <label for="login-email">E-mail ou CPF/CNPJ</label>
+            <input type="text" id="login-email" name="email" placeholder="seuemail@exemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="login-senha">Senha</label>
+            <div class="password-field">
+              <input type="password" id="login-senha" name="senha" placeholder="••••••••" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('login-senha', this)">Mostrar</button>
+            </div>
+          </div>
+
+          <div class="auth-options">
+            <label class="remember-label">
+              <input type="checkbox" name="lembrar" checked>
+              Manter conectado
+            </label>
+            <a href="#" class="forgot-link" onclick="handleForgot(event)">Esqueci minha senha</a>
+          </div>
+
+          <button type="submit" class="btn btn-blue btn-block">Entrar na Área do Cliente</button>
+
+          <div class="auth-divider">ou</div>
+
+          <a href="orcamento.html" class="btn btn-green btn-block">Solicitar orçamento sem cadastro</a>
+        </form>
+
+        <form id="form-cadastro" style="display: none;" onsubmit="handleRegister(event)">
+          <h1>Criar acesso de cliente</h1>
+          <p class="auth-desc">Cadastre-se para acompanhar seus serviços e equipamentos.</p>
+
+          <div class="form-group">
+            <label for="cad-nome">Nome completo ou Empresa</label>
+            <input type="text" id="cad-nome" name="nome" placeholder="Ex.: João Silva" required>
+          </div>
+
+          <div class="form-row" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label for="cad-email">E-mail</label>
+              <input type="email" id="cad-email" name="email" placeholder="email@exemplo.com" required>
+            </div>
+            <div class="form-group">
+              <label for="cad-tel">WhatsApp / Telefone</label>
+              <input type="tel" id="cad-tel" name="telefone" placeholder="(11) 96616-3300" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cad-senha">Crie uma senha</label>
+            <div class="password-field">
+              <input type="password" id="cad-senha" name="senha" placeholder="Mínimo 6 caracteres" minlength="6" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('cad-senha', this)">Mostrar</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-green btn-block">Finalizar cadastro</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <a href="https://wa.me/5511966163300?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tartari%20SOS%20Inform%C3%A1tica%20e%20gostaria%20de%20atendimento." class="whatsapp-float" target="_blank" rel="noopener" title="Falar no WhatsApp (11) 96616-3300">
+    💬 WhatsApp (11) 96616-3300
+  </a>
+
+  <footer>
+    <span><strong>Tartari SOS Informática</strong> — Suporte Técnico, Manutenção e Soluções em TI (Vila Formosa – São Paulo/SP)</span>
+    <span>WhatsApp: <a href="https://wa.me/5511966163300" target="_blank" rel="noopener">(11) 96616-3300</a> | <a href="dicas.html">Dicas & Script</a> | © 2026 Tartari SOS</span>
+  </footer>
+
+  <script>
+    function switchTab(tab) {
+      const loginForm = document.getElementById('form-login');
+      const cadForm = document.getElementById('form-cadastro');
+      const tabLogin = document.getElementById('tab-login');
+      const tabCad = document.getElementById('tab-cadastro');
+      const alertBox = document.getElementById('auth-alert');
+
+      alertBox.style.display = 'none';
+
+      if (tab === 'login') {
+        loginForm.style.display = 'block';
+        cadForm.style.display = 'none';
+        tabLogin.classList.add('active');
+        tabCad.classList.remove('active');
+      } else {
+        loginForm.style.display = 'none';
+        cadForm.style.display = 'block';
+        tabCad.classList.add('active');
+        tabLogin.classList.remove('active');
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Ocultar';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Mostrar';
+      }
+    }
+
+    function showAlert(message, type) {
+      const alertBox = document.getElementById('auth-alert');
+      alertBox.textContent = message;
+      alertBox.className = 'auth-alert ' + type;
+      alertBox.style.display = 'block';
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      showAlert('Autenticação validada para ' + email + '. Redirecionando para o painel...', 'success');
+      setTimeout(() => {
+        window.location.href = 'confirmacao.html';
+      }, 1100);
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const nome = document.getElementById('cad-nome').value.trim();
+      showAlert('Conta criada com sucesso para ' + nome + '! Você já pode acessar.', 'success');
+      setTimeout(() => {
+        switchTab('login');
+      }, 1200);
+    }
+
+    function handleForgot(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) {
+        showAlert('Digite seu e-mail no campo acima antes de solicitar a redefinição de senha.', 'error');
+        document.getElementById('login-email').focus();
+        return;
+      }
+      showAlert('Enviamos um link de recuperação de senha para ' + email + '.', 'success');
+    }
+  </script>
+</body>
+</html>

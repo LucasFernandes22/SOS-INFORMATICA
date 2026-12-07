@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamento Digital - Tartari SOS Informática</title>
+  <link rel="icon" type="image/png" href="img/logo-icone.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-link" title="Tartari SOS Informática">
+      <img src="img/logo-tartari.png" alt="Tartari SOS Informática">
+    </a>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="dicas.html">Dicas & Ferramentas</a>
+      <a href="sobre-nos.html">Sobre nós</a>
+      <a href="duvidas-frequentes.html">Dúvidas</a>
+      <a href="contato.html">Contato</a>
+      <a href="login.html" class="nav-login">Área do cliente</a>
+      <a href="orcamento.html" class="btn btn-green">Solicitar orçamento</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="budget-page-header">
+      <div>
+        <span class="section-tag">Simulador Online</span>
+        <h1 class="page-title">Orçamento Digital</h1>
+        <p class="page-subtitle" style="margin-bottom: 0;">Monte os serviços e peças, calcule o valor na hora e envie pelo WhatsApp ou gere PDF.</p>
+      </div>
+      <div class="doc-meta-box">
+        <span class="doc-badge">ORÇAMENTO DIGITAL</span>
+        <p><strong>Nº:</strong> <span id="num-orcamento">#0001</span></p>
+        <p><strong>Data:</strong> <span id="data-atual"></span></p>
+        <p><strong>WhatsApp:</strong> (11) 96616-3300</p>
+      </div>
+    </div>
+
+    <div class="budget-layout">
+      <aside class="steps-card">
+        <h3>Como funciona</h3>
+        <p class="desc">Simples, rápido e transparente antes de qualquer serviço.</p>
+
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Preencha o equipamento</strong>
+            <span>Informe seu nome, modelo do computador ou notebook e garantia.</span>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Adicione serviços ou peças</strong>
+            <span>Escolha sugestões rápidas ou insira os itens personalizados.</span>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Envie ou imprima</strong>
+            <span>Compartilhe direto no WhatsApp <strong>(11) 96616-3300</strong> ou salve em PDF.</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="card budget-card">
+        <h3 class="budget-section-title">Dados do Cliente & Equipamento</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cliente">Cliente</label>
+            <input type="text" id="cliente" placeholder="Nome completo do cliente">
+          </div>
+          <div class="form-group">
+            <label for="equipamento">Equipamento / Modelo</label>
+            <input type="text" id="equipamento" placeholder="Ex: Notebook Dell / PC Desktop">
+          </div>
+          <div class="form-group">
+            <label for="garantia">Garantia dos Serviços</label>
+            <select id="garantia">
+              <option value="30 Dias">30 Dias</option>
+              <option value="90 Dias" selected>90 Dias</option>
+              <option value="6 Meses">6 Meses</option>
+              <option value="1 Ano">1 Ano</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quick-items-bar">
+          <span>Adicionar rápido:</span>
+          <button type="button" class="chip-btn" onclick="adicionarLinha('Formatação Limpa + Backup + Otimização', 1, 120)">+ Formatação (R$ 120)</button>
+          <button type="button" class="chip-btn" onclick="adicionarLinha('Limpeza Preventiva + Pasta Térmica', 1, 120)">+ Limpeza (R$ 120)</button>
+          <button type="button" class="chip-btn" onclick="adicionarLinha('Instalação de SSD + Clonagem/Sistema', 1, 100)">+ Mão de obra SSD (R$ 100)</button>
+          <button type="button" class="chip-btn" onclick="adicionarLinha('Suporte Técnico Remoto / Diagnóstico', 1, 80)">+ Suporte Remoto (R$ 80)</button>
+        </div>
+
+        <div class="budget-table-header">
+          <h3 class="budget-section-title" style="margin-bottom: 0;">Descrição de Serviços & Peças</h3>
+          <button type="button" class="btn btn-blue" onclick="adicionarLinha()">+ Adicionar Item</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>Descrição do Serviço / Peça</th>
+                <th style="width: 85px;">Qtd</th>
+                <th style="width: 135px;">Valor Unit. (R$)</th>
+                <th style="width: 130px;">Total (R$)</th>
+                <th style="width: 46px;" class="actions-col"></th>
+              </tr>
+            </thead>
+            <tbody id="itens-body"></tbody>
+          </table>
+        </div>
+
+        <div class="summary-wrapper">
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">R$ 0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Desconto (R$):</span>
+              <input type="number" id="desconto" value="0" min="0" step="0.01" oninput="calcularTotais()">
+            </div>
+            <div class="summary-row total">
+              <span>Total Geral:</span>
+              <span id="total-geral">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-actions">
+          <button type="button" class="btn btn-outline" onclick="limparOrcamento()">Limpar itens</button>
+          <button type="button" class="btn btn-blue" onclick="window.print()">Imprimir / Gerar PDF</button>
+          <button type="button" class="btn btn-green" onclick="enviarWhatsApp()">Enviar no WhatsApp</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <a href="https://wa.me/5511966163300?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tartari%20SOS%20Inform%C3%A1tica%20e%20gostaria%20de%20atendimento." class="whatsapp-float" target="_blank" rel="noopener" title="Falar no WhatsApp (11) 96616-3300">
+    💬 WhatsApp (11) 96616-3300
+  </a>
+
+  <footer>
+    <span><strong>Tartari SOS Informática</strong> — Suporte Técnico, Manutenção e Soluções em TI (Vila Formosa – São Paulo/SP)</span>
+    <span>WhatsApp: <a href="https://wa.me/5511966163300" target="_blank" rel="noopener">(11) 96616-3300</a> | <a href="dicas.html">Dicas & Script</a> | © 2026 Tartari SOS</span>
+  </footer>
+
+  <script src="js/orcamento.js"></script>
+</body>
+</html>

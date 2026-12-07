@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato - Tartari SOS Informática</title>
+  <link rel="icon" type="image/png" href="img/logo-icone.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-link" title="Tartari SOS Informática">
+      <img src="img/logo-tartari.png" alt="Tartari SOS Informática">
+    </a>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="dicas.html">Dicas & Ferramentas</a>
+      <a href="sobre-nos.html">Sobre nós</a>
+      <a href="duvidas-frequentes.html">Dúvidas</a>
+      <a href="contato.html" class="active">Contato</a>
+      <a href="login.html" class="nav-login">Área do cliente</a>
+      <a href="orcamento.html" class="btn btn-green">Solicitar orçamento</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <span class="section-tag">Atendimento Direto</span>
+    <h1 class="page-title">Fale com a Tartari SOS Informática</h1>
+    <p class="page-subtitle">Atendimento presencial em São Paulo (Vila Formosa e região) e suporte remoto.</p>
+
+    <div class="grid-3" style="margin-bottom: 28px;">
+      <div class="card contact-card" style="border-top: 3px solid var(--neon-green-dark);">
+        <h3>WhatsApp Direto</h3>
+        <p>Atendimento rápido para dúvidas, orçamentos e agendamentos: <strong>(11) 96616-3300</strong>.</p>
+        <a href="https://wa.me/5511966163300" target="_blank" rel="noopener">Iniciar conversa no WhatsApp →</a>
+      </div>
+
+      <div class="card contact-card" style="border-top: 3px solid var(--neon-cyan);">
+        <h3>E-mail</h3>
+        <p>Envie detalhes técnicos ou solicitações formais para <strong>lucas.tartari@gmail.com</strong>.</p>
+        <a href="mailto:lucas.tartari@gmail.com">Enviar e-mail →</a>
+      </div>
+
+      <div class="card contact-card" style="border-top: 3px solid var(--neon-orange);">
+        <h3>Gerador de Orçamentos</h3>
+        <p>Monte seu orçamento detalhado na hora e envie direto pelo WhatsApp ou gere PDF.</p>
+        <a href="orcamento.html">Abrir calculadora →</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3 style="margin-bottom: 4px; font-size: 1.15rem;">Envie uma mensagem rápida</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">Preencha os campos abaixo e retornaremos o mais breve possível.</p>
+
+      <form action="confirmacao.html" method="GET">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-nome">Seu nome</label>
+            <input type="text" id="c-nome" name="nome" placeholder="Nome completo" required>
+          </div>
+          <div class="form-group">
+            <label for="c-email">Seu e-mail ou WhatsApp</label>
+            <input type="text" id="c-email" name="email" placeholder="(11) 96616-3300 ou email@exemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="c-assunto">Assunto / Equipamento</label>
+            <input type="text" id="c-assunto" name="assunto" placeholder="Ex: Notebook lento / Orçamento SSD" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-blue">Enviar mensagem</button>
+      </form>
+    </section>
+  </main>
+
+  <a href="https://wa.me/5511966163300?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Tartari%20SOS%20Inform%C3%A1tica%20e%20gostaria%20de%20atendimento." class="whatsapp-float" target="_blank" rel="noopener" title="Falar no WhatsApp (11) 96616-3300">
+    💬 WhatsApp (11) 96616-3300
+  </a>
+
+  <footer>
+    <span><strong>Tartari SOS Informática</strong> — Suporte Técnico, Manutenção e Soluções em TI (Vila Formosa – São Paulo/SP)</span>
+    <span>WhatsApp: <a href="https://wa.me/5511966163300" target="_blank" rel="noopener">(11) 96616-3300</a> | <a href="dicas.html">Dicas & Script</a> | © 2026 Tartari SOS</span>
+  </footer>
+
+</body>
+</html>
